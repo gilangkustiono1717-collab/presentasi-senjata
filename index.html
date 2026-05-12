@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TACTICAL COMBAT</title>
+
+<style>
+:root {
+    --primary: #eba015;
+    --bg-dark: #121417;
+    --text-light: #e0e0e0;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body {
+    background:var(--bg-dark);
+    color:var(--text-light);
+}
+
+/* =========================
+LOBBY STYLE
+========================= */
+
+#lobbyScreen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:99999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.8s;
+}
+
+#bgVideo{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(3px);
+}
+
+.lobby-content{
+    position:relative;
+    text-align:center;
+    color:white;
+    z-index:2;
+}
+
+.lobby-content h1{
+    font-size:60px;
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.lobby-content p{
+    margin-bottom:20px;
+}
+
+.enter-btn{
+    padding:14px 35px;
+    border:none;
+    background:var(--primary);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.enter-btn:hover{
+    transform:scale(1.1);
+}
+
+/* NAVBAR */
+nav {
+    background:rgba(0,0,0,0.9);
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo span { color:var(--primary); }
+
+.menu a {
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+.menu a:hover { color:var(--primary); }
+
+/* SLIDER FADE */
+.slider {
+    height:60vh;
+    position:relative;
+}
+
+.slide {
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1.5s ease-in-out;
+}
+
+.slide.active { opacity:1; }
+
+.slide img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* CONTAINER */
+.container {
+    width:90%;
+    margin:40px auto;
+}
+
+/* SEARCH */
+#search {
+    padding:10px;
+    margin:15px 0;
+    border-radius:5px;
+    border:none;
+}
+
+/* CATEGORY */
+.category {
+    margin-bottom:15px;
+}
+
+.category button {
+    padding:8px 12px;
+    margin:5px;
+    border:none;
+    cursor:pointer;
+    background:#2d3138;
+    color:white;
+}
+
+.category button.active {
+    background:var(--primary);
+}
+
+/* GRID */
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card {
+    background:#1e2126;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover { transform:scale(1.05); }
+
+.card img {
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.price {
+    color:var(--primary);
+    font-weight:bold;
+}
+
+.btn-add {
+    background:var(--primary);
+    border:none;
+    padding:8px;
+    width:100%;
+    margin-top:8px;
+    cursor:pointer;
+}
+
+/* CART */
+.cart-btn {
+    background:var(--primary);
+    border:none;
+    padding:8px;
+    cursor:pointer;
+}
+
+#cartSidebar {
+    position:fixed;
+    right:-350px;
+    top:0;
+    width:300px;
+    height:100%;
+    background:#1e2126;
+    padding:20px;
+    transition:0.3s;
+    z-index:9999;
+    overflow-y:auto;
+}
+
+#cartSidebar.active { right:0; }
+
+.cart-item {
+    background:#2d3138;
+    padding:10px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:10px;
+}
+
+.close-cart{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+    margin-bottom:10px;
+}
+
+/* POPUP */
+#popup {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-box {
+    background:#1e2126;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.popup-box button {
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    background:var(--primary);
+    cursor:pointer;
+}
+
+/* CONTACT */
+.contact-box {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.contact-card {
+    background:#1e2126;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.contact-card img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* FOOTER */
+footer {
+    background:black;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+LOBBY SCREEN
+========================= -->
+
+<div id="lobbyScreen">
+
+    <video autoplay muted loop playsinline id="bgVideo">
+        <source src="lobby.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="lobby-content">
+        <h1>TACTICAL COMBAT</h1>
+        <p>SELAMAT DATANG DI TACTICAL COMBAT</p>
+        <p>MENYEDIAKAN SENAPAN BERKUALITAS DAN KOLEKSI</p>
+        <button onclick="enterHomepage()" class="enter-btn">
+            ENTER WEBSITE
+        </button>
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+<div class="popup-box">
+<h2>!WARNING!</h2>
+<p>SEBELUM MEMBELI HARAP BACA TERLEBIH DAHULU</p>
+<p>DISINI KAMI HANYA MENJUAL BEBERAPA SENJATA YANG DI PASOK OLEH
+    BEBERAPA PEMASOK YANG DI RAHASIAKAN IDENTITASNYA. LEGALITAS SENJATA 
+    YANG KAMI JUAL TIDAK TERDATA OLEH PERTAHANAN NEGARA KARENA KAMI MENJUAL
+    BAGI MEREKA YANG MERASA TIDAK ADIL BAGI HUKUM DI NEGARA MEREKA SENDIRI
+</p>
+<button onclick="closePopup()">DIMENGERTI</button>
+</div>
+</div>
+
+<nav>
+<div class="logo"><span>TACTICAL</span> Handgun</div>
+
+<div class="menu">
+<a href="#home">Home</a>
+<a href="#weapon">Weapon</a>
+<a href="#about">About</a>
+<a href="#kontak">Kontak</a>
+</div>
+
+<button class="cart-btn" onclick="toggleCart()">
+🛒 (<span id="cartCount">0</span>)
+</button>
+</nav>
+
+<!-- SLIDER -->
+<section class="slider">
+<div class="slide active">
+<img src="slide 1.jpg" onerror="this.src='https://via.placeholder.com/1200x500'">
+</div>
+
+<div class="slide">
+<img src="slide 2.jpg" onerror="this.src='https://via.placeholder.com/1200x500'">
+</div>
+
+<div class="slide">
+<img src="slide 3.jpg" onerror="this.src='https://via.placeholder.com/1200x500'">
+</div>
+</section>
+
+<!-- PRODUK -->
+<section id="weapon" class="container">
+<h2>Weapon Collection</h2>
+
+<input type="text" id="search" placeholder="Cari..." onkeyup="filterItems()">
+
+<div class="category">
+<button onclick="setCategory('all')" class="active">All</button>
+<button onclick="setCategory('assault')">Assault Rifle</button>
+<button onclick="setCategory('smg')">SMG</button>
+<button onclick="setCategory('mg')">Machine Gun</button>
+<button onclick="setCategory('sniper')">Sniper</button>
+</div>
+
+<div class="grid" id="productGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2>About</h2>
+
+<p style="margin-top:15px; line-height:1.8;">
+<strong>MEMBERI KENYAMANAN DAN KEAMANAN.</strong><br><br>
+
+Di <strong>Tactical Handgun Store</strong>, kami memahami bahwa memiliki senjata api adalah sebuah tanggung jawab besar.
+Kami bukan sekadar toko kami adalah konsultan keamanan Anda. yang mengutamakan kualitas
+pelayanan terhadap hukum yang berlaku dan juga memberikan kepercayaan kepada pelanggan atas tanggung jawab yang mereka miliki.
+kami berkomitmen untuk menyediakan sejata api yang berkualitas tinggi dengan hukum yang bisa di ubah sesuai dengan kebutuhan pelanggan
+</p>
+
+<p style="margin-top:15px; line-height:1.8;">
+Keamanan bukan pilihan tetapi prioritas mengingat hukum yang tumpul ke atas
+</p>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="container">
+<h2>Kontak</h2>
+
+<div class="contact-box">
+
+<div class="contact-card">
+<img src="owner.jpg" onerror="this.src='profile 1.jpeg'">
+<h4>PEMASOK</h4>
+<p>Gilang Ramadhan</p>
+</div>
+
+<div class="contact-card">
+<img src="wa.jpg" onerror="this.src='profile 2.jpeg'">
+<h4>OWNER</h4>
+<p>Zaky Arya Bima</p>
+</div>
+
+<div class="contact-card">
+<img src="email.jpg" onerror="this.src='profile 3.jpeg'">
+<h4>PENGIRIM</h4>
+<p>Akbar harun alrasyid</p>
+</div>
+
+<div class="contact-card">
+<img src="ig.jpg" onerror="this.src='profile 4.jpeg'">
+<h4>ADMIN</h4>
+<p>ALVINO JERIKHO</p>
+</div>
+
+</div>
+</section>
+
+<!-- CART -->
+<div id="cartSidebar">
+
+<div class="cart-header">
+<button class="close-cart" onclick="toggleCart()">X</button>
+</div>
+
+<h3>Keranjang</h3>
+
+<div id="cartList"></div>
+
+<p>Total: <span id="cartTotalPrice">Rp 0</span></p>
+
+<button onclick="clearCart()" style="margin-top:10px;width:100%;padding:8px;background:red;color:white;border:none;">
+Kosongkan Keranjang
+</button>
+
+<button onclick="checkoutWhatsApp()" style="margin-top:10px;width:100%;padding:10px;background:green;color:white;border:none;">
+Checkout via WhatsApp
+</button>
+
+</div>
+
+<script>
+const products = [
+{id:1,name:"AK 47",price:12000000,img:"ak 47.jpg",cat:"assault"},
+{id:2,name:"M4",price:12000000,img:"M4.jpg",cat:"assault"},
+{id:3,name:"STG-44",price:12000000,img:"stg44.jpg",cat:"assault"},
+{id:4,name:"SVD Dragunov",price:22000000,img:"svd.jpg",cat:"sniper"},
+{id:5,name:"AK-12",price:18000000,img:"1.jpg",cat:"assault"},
+{id:6,name:"AN94-N",price:28000000,img:"an94n.jpg",cat:"assault"},
+{id:7,name:"Mosin Nagant",price:15000000,img:"2.jpg",cat:"sniper"},
+{id:8,name:"RPD",price:9000000,img:"rpd.jpg",cat:"mg"},
+{id:9,name:"PPSH41",price:32000000,img:"ppsh41.jpg",cat:"smg"},
+{id:10,name:"SKS",price:12000000,img:"sks.jpg",cat:"sniper"},
+{id:11,name:"DP28",price:15000000,img:"dp28.jpg",cat:"mg"},
+{id:12,name:"GROZA",price:19500000,img:"groza.jpg",cat:"assault"},
+{id:13,name:"FAMAS",price:23000000,img:"famas.jpg",cat:"assault"},
+{id:14,name:"Kar98",price:17000000,img:"kar98.jpg",cat:"sniper"},
+{id:15,name:"SVT-40",price:80000000,img:"svt-40.jpg",cat:"sniper"},
+{id:16,name:"MG42",price:810000000,img:"mg42.jpg",cat:"mg"},
+{id:17,name:"AEK",price:60000000,img:"aek.jpg",cat:"assault"},
+{id:18,name:"VAL",price:18000000,img:"val.jpg",cat:"assault"},
+{id:19,name:"G3",price:28000000,img:"g3.jpg",cat:"assault"},
+{id:20,name:"AKM",price:240000000,img:"akm.jpg",cat:"assault"},
+{id:21,name:"FAL",price:17000000,img:"fal.jpg",cat:"assault"},
+{id:22,name:"SIG SG 550",price:21000000,img:"sig sg 550.jpg",cat:"assault"},
+{id:23,name:"VSS",price:31000000,img:"vss.jpg",cat:"sniper"},
+{id:24,name:"M1 Garand",price:25000000,img:"m1 garand.jpg",cat:"assault"},
+{id:25,name:"M110",price:35000000,img:"m110.jpg",cat:"sniper"},
+{id:26,name:"AUG",price:17000000,img:"aug.jpg",cat:"assault"},
+{id:27,name:"HK416",price:40000000,img:"hk416.jpg",cat:"assault"},
+{id:28,name:"MPX",price:61000000,img:"mpx.jpg",cat:"smg"}
+];
+
+let cart=[];
+let currentCategory="all";
+
+/* LOBBY */
+function enterHomepage(){
+document.getElementById("lobbyScreen").style.opacity="0";
+
+setTimeout(()=>{
+document.getElementById("lobbyScreen").style.display="none";
+},800);
+}
+
+/* SLIDER */
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},4000);
+
+/* POPUP */
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+/* RENDER */
+function renderProducts(data){
+document.getElementById('productGrid').innerHTML=data.map(p=>`
+<div class="card">
+<img src="${p.img}" onerror="this.src='https://via.placeholder.com/150'">
+<h3>${p.name}</h3>
+<p class="price">Rp ${p.price.toLocaleString('id-ID')}</p>
+<button class="btn-add" onclick="addToCart(${p.id})">Tambah</button>
+</div>
+`).join('');
+}
+
+/* FILTER */
+function filterItems(){
+let val=document.getElementById('search').value.toLowerCase();
+
+let data=products.filter(p=>
+(currentCategory==='all'||p.cat===currentCategory)&&
+p.name.toLowerCase().includes(val)
+);
+
+renderProducts(data);
+}
+
+function setCategory(cat){
+currentCategory=cat;
+
+document.querySelectorAll(".category button")
+.forEach(b=>b.classList.remove("active"));
+
+event.target.classList.add("active");
+
+filterItems();
+}
+
+/* CART */
+function addToCart(id){
+cart.push(products.find(p=>p.id===id));
+updateCart();
+}
+
+function updateCart(){
+
+document.getElementById('cartCount').innerText=cart.length;
+
+let grouped={};
+
+cart.forEach(item=>{
+if(grouped[item.id]){
+grouped[item.id].qty++;
+}else{
+grouped[item.id]={...item,qty:1};
+}
+});
+
+document.getElementById('cartList').innerHTML=
+Object.values(grouped).map(item=>`
+
+<div class="cart-item">
+
+<img src="${item.img}"
+style="width:50px;height:50px;object-fit:cover;border-radius:5px">
+
+<div style="flex:1;margin-left:10px;">
+
+<div>${item.name}</div>
+
+<div>Rp ${item.price.toLocaleString('id-ID')}</div>
+
+<div>
+<button onclick="decreaseQty(${item.id})">-</button>
+
+${item.qty}
+
+<button onclick="increaseQty(${item.id})">+</button>
+</div>
+
+</div>
+
+<button onclick="removeItemById(${item.id})">X</button>
+
+</div>
+
+`).join('');
+
+let total=cart.reduce((a,b)=>a+b.price,0);
+
+document.getElementById('cartTotalPrice').innerText=
+"Rp "+total.toLocaleString('id-ID');
+}
+
+function increaseQty(id){
+let item=products.find(p=>p.id===id);
+cart.push(item);
+updateCart();
+}
+
+function decreaseQty(id){
+let index=cart.findIndex(p=>p.id===id);
+
+if(index>-1){
+cart.splice(index,1);
+}
+
+updateCart();
+}
+
+function removeItemById(id){
+cart=cart.filter(item=>item.id!==id);
+updateCart();
+}
+
+function clearCart(){
+cart=[];
+updateCart();
+}
+
+function toggleCart(){
+document.getElementById('cartSidebar').classList.toggle('active');
+}
+
+/* WHATSAPP CHECKOUT */
+function checkoutWhatsApp(){
+
+if(cart.length===0){
+alert("Keranjang masih kosong!");
+return;
+}
+
+let phone="6285147252882";
+
+let grouped={};
+
+cart.forEach(item=>{
+if(grouped[item.id]){
+grouped[item.id].qty++;
+}else{
+grouped[item.id]={...item,qty:1};
+}
+});
+
+let message="🛒 *PESANAN BARU* %0A%0A";
+
+Object.values(grouped).forEach(item=>{
+message += `• ${item.name} x${item.qty} = Rp ${(item.price*item.qty).toLocaleString('id-ID')} %0A`;
+});
+
+let total=cart.reduce((a,b)=>a+b.price,0);
+
+message += `%0A💰 *Total: Rp ${total.toLocaleString('id-ID')}*`;
+message += `%0A%0A📍 Mohon konfirmasi & detail pengiriman`;
+
+window.open(`https://wa.me/${phone}?text=${message}`,'_blank');
+}
+
+/* LOAD */
+renderProducts(products);
+
+</script>
+
+<footer>
+<p>© 2026 Tactical Handgun Store</p>
+</footer>
+
+</body>
+</html>
